@@ -53,10 +53,10 @@ export default function Dashboard() {
       <div className="harder-dashboard">
         <div className="left-harder-dashboard">
           <h1>
-            Welcome back, Ahmed!
+            Welcome back, Abdullah!
             <MdWavingHand />
           </h1>
-          <p>Let's build your confidence and land your dream job. </p>
+          <p>Here's what's happening at your university today.</p>
         </div>
      
       </div>
