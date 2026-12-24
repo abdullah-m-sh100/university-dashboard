@@ -1,19 +1,38 @@
 /* src/pages/Students/StudentsPage.css */
-.page-wrapper {
-  background-color: #f8fafc;
-  padding: 2rem;
-  min-height: 100vh;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.actions-cell {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  gap: 4px;
+}
+.action-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.menu-btn:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.view-btn {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.view-btn:hover {
+  background: #e5d9ff;
 }
 
-.card-panel {
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  width: 100%;
-  max-width: 1200px;
-  padding: 1.5rem;
+/* Table rows turn into cards at this width: larger touch targets */
+@container (max-width: 829px) {
+  .action-btn {
+    width: 44px;
+    height: 44px;
+  }
 }

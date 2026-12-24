@@ -1,0 +1,68 @@
+// Arabic for the values in src/data
+export const arTerms = {
+  "Computer Science": "علوم الحاسوب",
+  "Business Administration": "إدارة الأعمال",
+  Engineering: "الهندسة",
+  "Information Technology": "تكنولوجيا المعلومات",
+  Architecture: "الهندسة المعمارية",
+  Nursing: "التمريض",
+
+  "Introduction to Programming": "مقدمة في البرمجة",
+  "Data Structures": "هياكل البيانات",
+  "Database Systems": "قواعد البيانات",
+  "Machine Learning": "تعلّم الآلة",
+  "Computer Networks": "شبكات الحاسوب",
+  "Web Development": "تطوير الويب",
+  "Information Security": "أمن المعلومات",
+  "Principles of Management": "مبادئ الإدارة",
+  "Financial Accounting": "المحاسبة المالية",
+  "Marketing Strategy": "استراتيجيات التسويق",
+  "Engineering Mathematics": "الرياضيات الهندسية",
+  Thermodynamics: "الديناميكا الحرارية",
+  "Structural Analysis": "تحليل الإنشاءات",
+  "Architectural Drawing": "الرسم المعماري",
+  "History of Architecture": "تاريخ العمارة",
+  "Urban Planning": "التخطيط الحضري",
+  "Human Anatomy": "تشريح جسم الإنسان",
+  "Patient Care": "رعاية المرضى",
+  Pharmacology: "علم الأدوية",
+  "Community Health": "صحة المجتمع",
+
+  Room: "قاعة",
+  Lab: "مختبر",
+  Hall: "مدرج",
+  Studio: "استوديو",
+  Clinic: "عيادة",
+
+  PDF: "PDF",
+  Slides: "عرض تقديمي",
+  Sheet: "جدول بيانات",
+  Document: "مستند",
+};
+
+// Full names first, then single words
+export const arNames = {
+  "Ahmed Al Hassan": "أحمد الحسن",
+  "Dr.": "د.",
+
+  Abeer: "عبير", Adel: "عادل", Ahmed: "أحمد", Ali: "علي", Amal: "أمل", Anas: "أنس",
+  Aya: "آية", Basel: "باسل", Bilal: "بلال", Dana: "دانا", Dina: "دينا", Fadi: "فادي",
+  Farah: "فرح", Fares: "فارس", Ghada: "غادة", Hadi: "هادي", Hana: "هناء", Hani: "هاني",
+  Hassan: "حسن", Hiba: "هبة", Huda: "هدى", Ibrahim: "إبراهيم", Ihab: "إيهاب", Imad: "عماد",
+  Jad: "جاد", Jamal: "جمال", Jana: "جنى", Karim: "كريم", Khaled: "خالد", Laith: "ليث",
+  Lamia: "لمياء", Layla: "ليلى", Lina: "لينا", Lubna: "لبنى", Mahmoud: "محمود", Majed: "ماجد",
+  Malak: "ملاك", Mariam: "مريم", Maysa: "ميساء", Mazen: "مازن", Mohammed: "محمد", Mona: "منى",
+  Murad: "مراد", Nabil: "نبيل", Nada: "ندى", Nidal: "نضال", Nizar: "نزار", Noor: "نور",
+  Nour: "نور", Omar: "عمر", Osama: "أسامة", Rami: "رامي", Rana: "رنا", Rania: "رانيا",
+  Rasha: "رشا", Reem: "ريم", Rima: "ريما", Ruba: "ربى", Rula: "رولا", Saif: "سيف",
+  Salma: "سلمى", Samer: "سامر", Sami: "سامي", Samir: "سمير", Sara: "سارة", Sawsan: "سوسن",
+  Sireen: "سيرين", Suha: "سهى", Tala: "تالا", Tamer: "تامر", Tariq: "طارق", Wafa: "وفاء",
+  Walid: "وليد", Widad: "وداد", Yasmin: "ياسمين", Yazan: "يزن", Yousef: "يوسف", Ziad: "زياد",
+
+  Amer: "عامر", Awad: "عوض", Ayyash: "عياش", Badran: "بدران", Barakat: "بركات",
+  Darwish: "درويش", Farhat: "فرحات", Haddad: "حداد", Hamdan: "حمدان", Hijazi: "حجازي",
+  Issa: "عيسى", Jaber: "جابر", Kanaan: "كنعان", Khalil: "خليل", Khoury: "خوري",
+  Mansour: "منصور", Masri: "المصري", Najjar: "النجار", Nasser: "ناصر", Odeh: "عودة",
+  Qasim: "قاسم", Rashid: "راشد", Sabbagh: "الصباغ", Salameh: "سلامة", Saleh: "صالح",
+  Shaheen: "شاهين", Suleiman: "سليمان", Taha: "طه", Younes: "يونس", Zaidan: "زيدان",
+};

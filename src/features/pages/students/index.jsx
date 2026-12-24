@@ -1,144 +1,113 @@
 // src/pages/Students/StudentsPage.jsx
-import React from "react";
-import Table from "../../../components/Table";
-import TableHeader from "./components/TableHeader";
-import Pagination from "./components/Pagination";
+import { LuPlus } from "react-icons/lu";
+import DataSection from "../../../components/DataSection";
+import StatusBadge from "../../../components/StatusBadge";
+import StudentAvatar from "../../../components/StudentAvatar";
+import { students } from "../../../data/students";
+import { useLanguage } from "../../../i18n/useLanguage";
+import useLocalRows from "../../../i18n/useLocalRows";
 import "./style.css";
 
-const StudentsPage = () => {
-  // بيانات الطلاب الافتراضية كما في الصورة
-  const studentsData = [
-    {
-      id: "STU-1001",
-      name: "Ahmed Al Hassan",
-      avatar: "https://i.pravatar.cc/150?img=11",
-      email: "ahmed.hassan@elite.edu",
-      department: "Computer Science",
-      level: 3,
-      status: "Active",
-    },
-    {
-      id: "STU-1002",
-      name: "Sara Mahmoud",
-      avatar: "https://i.pravatar.cc/150?img=26",
-      email: "sara.mahmoud@elite.edu",
-      department: "Business Administration",
-      level: 2,
-      status: "Active",
-    },
-    {
-      id: "STU-1003",
-      name: "Omar Khaled",
-      avatar: "https://i.pravatar.cc/150?img=12",
-      email: "omar.khaled@elite.edu",
-      department: "Engineering",
-      level: 4,
-      status: "Active",
-    },
-    {
-      id: "STU-1004",
-      name: "Lina Mohammed",
-      avatar: "https://i.pravatar.cc/150?img=47",
-      email: "lina.mohammed@elite.edu",
-      department: "Information Technology",
-      level: 1,
-      status: "Active",
-    },
-    {
-      id: "STU-1005",
-      name: "Yousef Ali",
-      avatar: "https://i.pravatar.cc/150?img=13",
-      email: "yousef.ali@elite.edu",
-      department: "Computer Science",
-      level: 3,
-      status: "Inactive",
-    },
-  ];
-
-  // إعدادات الأعمدة وطريقة رندرة الخلايا الخاصة مثل الـ Avatar والـ Status والأزرار
-  const columns = [
-    { header: "ID", accessor: "id", sortable: true },
-    {
-      header: "Full Name",
-      accessor: "name",
-      sortable: true,
-      render: (row) => (
-        <div className="student-profile-cell">
-          <img src={row.avatar} alt={row.name} className="student-avatar" />
-          <span className="student-name">{row.name}</span>
-        </div>
-      ),
-    },
-    { header: "Email", accessor: "email", sortable: true },
-    { header: "Department", accessor: "department", sortable: true },
-    { header: "Level", accessor: "level", sortable: true },
-    {
-      header: "Status",
-      accessor: "status",
-      sortable: true,
-      render: (row) => (
-        <span className={`status-badge ${row.status.toLowerCase()}`}>
-          {row.status}
-        </span>
-      ),
-    },
-    {
-      header: "Actions",
-      accessor: "actions",
-      sortable: false,
-      render: () => (
-        <div className="actions-cell">
-          <button className="action-btn view-btn">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#4f46e5"
-              strokeWidth="2"
-            >
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-          <button className="action-btn menu-btn">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="1" />
-              <circle cx="12" cy="5" r="1" />
-              <circle cx="12" cy="19" r="1" />
-            </svg>
-          </button>
-        </div>
-      ),
-    },
-  ];
+const StudentActions = ({ name }) => {
+  const { t } = useLanguage();
 
   return (
-    <div className="page-wrapper">
-      <div className="card-panel">
-        <TableHeader
-          title="Student List"
-          onSearch={(val) => console.log(val)}
-          onFilter={() => console.log("Filter clicked")}
-          onAdd={() => console.log("Add student clicked")}
-        />
-        <Table columns={columns} data={studentsData} />
-        <Pagination
-          startEntry={1}
-          endEntry={5}
-          totalEntries={1248}
-          currentPage={1}
-          totalPages={50}
-        />
-      </div>
+    <div className="actions-cell">
+      <button
+        type="button"
+        className="action-btn view-btn"
+        aria-label={t("students.view", { name })}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        className="action-btn menu-btn"
+        aria-label={t("students.more", { name })}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="12" cy="5" r="1" />
+          <circle cx="12" cy="19" r="1" />
+        </svg>
+      </button>
     </div>
+  );
+};
+
+const columns = [
+  { header: "columns.id", accessor: "id", sortable: true },
+  {
+    header: "columns.name",
+    accessor: "name",
+    sortable: true,
+    render: (row) => (
+      <div className="student-profile-cell">
+        <StudentAvatar key={row.id} name={row.name} src={row.avatar} />
+        <span className="student-name">{row.name}</span>
+      </div>
+    ),
+  },
+  { header: "columns.email", accessor: "email", sortable: true },
+  { header: "columns.department", accessor: "department", sortable: true },
+  { header: "columns.level", accessor: "level", sortable: true },
+  {
+    header: "columns.status",
+    accessor: "status",
+    sortable: true,
+    render: (row) => <StatusBadge status={row.status} />,
+  },
+  {
+    header: "columns.actions",
+    accessor: "actions",
+    sortable: false,
+    render: (row) => <StudentActions name={row.name} />,
+  },
+];
+
+const localize = (row, { translateName, translateTerm }) => ({
+  name: translateName(row.name),
+  department: translateTerm(row.department),
+});
+
+const StudentsPage = () => {
+  const { t } = useLanguage();
+
+  return (
+    <DataSection
+      title={t("students.title")}
+      rows={useLocalRows(students, localize)}
+      columns={columns}
+      searchKeys={["id", "name", "email", "department"]}
+      searchPlaceholder={t("students.search")}
+      statuses={["Active", "Inactive"]}
+    >
+      <button
+        type="button"
+        className="btn btn--primary"
+        onClick={() => console.log("Add student clicked")}
+      >
+        <LuPlus aria-hidden="true" />
+        {t("students.add")}
+      </button>
+    </DataSection>
   );
 };
 

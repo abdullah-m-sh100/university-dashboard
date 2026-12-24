@@ -1,71 +1,72 @@
-import React from "react";
 import "./style.css";
-import { LuClipboardCheck, LuTrophy, LuUpload, LuUsers } from "react-icons/lu";
-import { FaChartLine, FaRegFileAlt, FaSmileBeam } from "react-icons/fa";
-import { SlCalender } from "react-icons/sl";
-import { MdCalendarMonth, MdWavingHand } from "react-icons/md";
-import DashboardCard from "../components/DashboardCard";
-import { TbFileUpload } from "react-icons/tb";
+import { LuClipboardCheck, LuFileText, LuFileUp, LuUsers } from "react-icons/lu";
+import { MdWavingHand } from "react-icons/md";
 import DashboardCards from "../components/ProgressDashboard";
+import StatCards from "../components/StatCards";
+import { attendedToday } from "../../../data/attendance";
+import { pendingGrades } from "../../../data/courses";
+import { students } from "../../../data/students";
+import { uploads } from "../../../data/uploads";
+import { useLanguage } from "../../../i18n/useLanguage";
 
 export default function Dashboard() {
+  const { t, formatNumber, formatPercent } = useLanguage();
+  const signed = { signDisplay: "always" };
+
   const dashboardData = [
     {
       id: 1,
       icon: <LuUsers />,
-      title: "Total Students",
-      value: "2,350",
-      trend: { percentage: "+5.2%", label: "from last month" },
-      visualType: "icon",
+      title: t("dashboard.totalStudents"),
+      value: formatNumber(students.length),
+      trend: {
+        percentage: formatPercent(0.052, 1, signed),
+        label: t("dashboard.fromLastMonth"),
+      },
       colorTheme: "purple",
     },
     {
       id: 2,
       icon: <LuClipboardCheck />,
-      title: "Today's Attendance",
-      value: "1,890",
-      subtext: "80.4% present",
-      visualType: "icon",
+      title: t("dashboard.todayAttendance"),
+      value: formatNumber(attendedToday),
+      subtext: t("dashboard.present", {
+        percent: formatPercent(attendedToday / students.length),
+      }),
       colorTheme: "green",
     },
     {
       id: 3,
-      icon: <FaRegFileAlt />,
-      title: "Pending Grades",
-      value: "128",
-      trend: { percentage: "+12", label: "needs review" },
-      visualType: "icon",
+      icon: <LuFileText />,
+      title: t("dashboard.pendingGrades"),
+      value: formatNumber(pendingGrades),
+      trend: {
+        percentage: formatNumber(12, signed),
+        label: t("dashboard.needsReview"),
+      },
       colorTheme: "orange",
     },
     {
       id: 4,
-      icon: <TbFileUpload />,
-      title: "File Uploads",
-      value: "32",
-      subtext: "files this week",
-      visualType: "icon",
+      icon: <LuFileUp />,
+      title: t("dashboard.fileUploads"),
+      value: formatNumber(uploads.length),
+      subtext: t("dashboard.filesThisWeek"),
       colorTheme: "blue",
     },
   ];
 
   return (
-    <div className="dashboard-wrapper">
-      <div className="harder-dashboard">
-        <div className="left-harder-dashboard">
-          <h1>
-            Welcome back, Abdullah!
-            <MdWavingHand />
-          </h1>
-          <p>Here's what's happening at your university today.</p>
-        </div>
-     
+    <div className="dashboard-page">
+      <div className="dashboard-intro">
+        <h1>
+          {t("dashboard.welcome", { name: t("user.name") })}
+          <MdWavingHand aria-hidden="true" />
+        </h1>
+        <p>{t("dashboard.intro")}</p>
       </div>
-      <div className="cards-grid">
-        {dashboardData.map((item) => (
-          <DashboardCard ardCard key={item.id} card={item} />
-        ))}
-      </div>
-     <DashboardCards/>
+      <StatCards cards={dashboardData} />
+      <DashboardCards />
     </div>
   );
 }

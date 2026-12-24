@@ -1,35 +1,24 @@
 import "./style.css";
 
 export default function DashboardCard({ card }) {
-  const themeClass = `theme-${card.colorTheme}`;
-
   return (
-    <div className="card-container">
+    <article className="card-container">
       <div className="card-content">
-        <span className="card-label">{card.title}</span>
-        <h2 className="card-stat">{card.value}</h2>
+        <p className="card-label">{card.title}</p>
+        <p className="card-stat">{card.value}</p>
 
         {card.trend && (
-          <p className="card-trend">
-            <span className={`trend-pct ${card.trend.type}`}>
-              {card.trend.percentage}
-            </span>
-            <span className="trend-label"> {card.trend.label}</span>
+          <p className="card-note">
+            <strong>{card.trend.percentage}</strong> {card.trend.label}
           </p>
         )}
 
-        {card.subtext && <p className="card-subtext">{card.subtext}</p>}
+        {card.subtext && <p className="card-note">{card.subtext}</p>}
       </div>
 
-      <div
-        className={
-          `card-icon 
-        `
-          // visual-side ${themeClass}
-        }
-      >
+      <div className={`card-icon theme-${card.colorTheme}`} aria-hidden="true">
         {card.icon}
       </div>
-    </div>
+    </article>
   );
 }

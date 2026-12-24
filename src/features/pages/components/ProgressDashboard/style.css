@@ -1,119 +1,147 @@
 /* DashboardCards.css */
-.dashboard-container {
-  display: flex;
-  gap: 24px;
-  /* padding: 24px; */
-  margin: 30px 0 20px;
-  border-radius: 20px;
-  /* background-color: #f5f7fa; */
-  /* font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; */
-  flex-wrap: wrap;
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
 }
 
 .card {
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--border-light);
-
+  min-width: 0;
+  padding: 22px 24px 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  background: var(--bg-secondary);
   box-shadow: var(--card-shadow);
-  padding: 20px 24px 16px 24px;
-  flex: 1;
-  min-width: 280px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
 }
 
 .card-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  justify-content: space-between;
+  gap: 12px;
 }
-
-.card-header h3 {
-  font-size: 18px;
+.card-header h2 {
+  color: var(--text-primary);
+  font-size: 1.0625rem;
   font-weight: 600;
-  color: #1a1f36;
-  margin: 0;
-  letter-spacing: -0.2px;
+  line-height: 1.4;
 }
 
 .period {
-  font-size: 12px;
-  color: #8b8f9e;
-  background: #f0f2f5;
   padding: 4px 10px;
-  border-radius: 30px;
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .card-value {
-  font-size: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+  color: var(--text-primary);
+  font-size: 2.125rem;
   font-weight: 700;
-  color: #1a1f36;
-  margin-bottom: 16px;
-  letter-spacing: -0.5px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .trend {
-  font-size: 14px;
-  font-weight: 500;
-  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
-
 .trend.up {
-  color: #2ba150;
+  background: var(--green-soft);
+  color: var(--green-ink);
 }
-
 .trend.down {
-  color: #e53e3e;
+  background: var(--rose-soft);
+  color: var(--rose-ink);
 }
 
+/* Time runs left to right in every language, like the numbers on the axis */
 .chart-container {
-  width: 100%;
-  margin: 8px 0 12px 0;
+  direction: ltr;
+  margin: 16px 0 8px;
+}
+.chart-container .recharts-surface:focus-visible {
+  border-radius: 8px;
+}
+
+.chart-tooltip {
+  padding: 8px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  box-shadow: 0 6px 20px rgba(26, 43, 72, 0.12);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.chart-tooltip__label {
+  font-size: 0.75rem;
+}
+.chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-tooltip__row strong {
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+.chart-tooltip__key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
 }
 
 .card-footer {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #edf2f7;
-  font-size: 12px;
-  color: #6b7280;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
 }
 
 .detail-link {
-  color: #4f46e5;
-  font-weight: 500;
+  color: var(--brand);
+  font-weight: 600;
   cursor: pointer;
-  transition: color 0.2s;
 }
-
 .detail-link:hover {
-  color: #6366f1;
+  color: var(--brand-hover);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Responsive adjustments */
-@media (max-width: 700px) {
-  .dashboard-container {
-    flex-direction: column;
-    gap: 16px;
-    padding: 16px;
+@media (max-width: 960px) {
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
-  
+}
+
+@media (max-width: 768px) {
+  .charts-grid {
+    gap: 12px;
+    margin-top: 12px;
+  }
   .card {
     padding: 16px;
   }
-  
   .card-value {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 }

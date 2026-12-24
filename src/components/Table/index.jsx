@@ -1,42 +1,77 @@
 // src/components/Table/Table.jsx
-import React from 'react';
+import { LuArrowDown, LuArrowUp, LuChevronsUpDown, LuInbox } from 'react-icons/lu';
 import './style.css';
 
-const Table = ({ columns, data }) => {
+const SortIcon = ({ direction }) => {
+  if (direction === 'asc') return <LuArrowUp aria-hidden="true" />;
+  if (direction === 'desc') return <LuArrowDown aria-hidden="true" />;
+  return <LuChevronsUpDown aria-hidden="true" />;
+};
+
+// Explicit roles keep the table readable to screen readers on phones,
+// where the CSS lays each row out as a card.
+const Table = ({ columns, data, sort, onSort, emptyMessage }) => {
+  // sortKey is for columns that show text but sort by a number, such as dates
+  const renderHeader = (column) => {
+    if (!column.sortable) return column.header;
+    const direction = sort?.key === (column.sortKey ?? column.accessor) ? sort.direction : null;
+
+    return (
+      <button
+        type="button"
+        className={`sort-btn${direction ? ' sort-btn--active' : ''}`}
+        onClick={() => onSort(column.sortKey ?? column.accessor)}
+      >
+        {column.header}
+        <SortIcon direction={direction} />
+      </button>
+    );
+  };
+
+  const getAriaSort = (column) => {
+    if (!column.sortable || sort?.key !== (column.sortKey ?? column.accessor)) return undefined;
+    return sort.direction === 'asc' ? 'ascending' : 'descending';
+  };
+
   return (
     <div className="table-container">
-      <table className="custom-table">
-        <thead>
-          <tr>
-            {columns.map((column, index) => (
-              <th key={index} style={{ width: column.width }}>
-                <div className="th-content">
-                  {column.header}
-                  {column.sortable && (
-                    <span className="sort-icons">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m18 15-6 6-6-6M18 9l-6-6-6 6"/></svg>
-                    </span>
-                  )}
-                </div>
+      <table className="custom-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            {columns.map((column) => (
+              <th
+                key={column.accessor}
+                role="columnheader"
+                scope="col"
+                aria-sort={getAriaSort(column)}
+                style={{ width: column.width }}
+              >
+                {renderHeader(column)}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {data.length > 0 ? (
             data.map((row, rowIndex) => (
-              <tr key={rowIndex}>
-                {columns.map((column, colIndex) => (
-                  <td key={colIndex}>
+              <tr key={row.id ?? rowIndex} role="row">
+                {columns.map((column) => (
+                  <td
+                    key={column.accessor}
+                    role="cell"
+                    data-label={column.header}
+                    className={`cell cell--${column.accessor}`}
+                  >
                     {column.render ? column.render(row) : row[column.accessor]}
                   </td>
                 ))}
               </tr>
             ))
           ) : (
-            <tr>
-              <td colSpan={columns.length} className="no-data">
-                No data available
+            <tr role="row">
+              <td role="cell" colSpan={columns.length} className="no-data">
+                <LuInbox className="no-data__icon" aria-hidden="true" />
+                {emptyMessage}
               </td>
             </tr>
           )}

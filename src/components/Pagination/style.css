@@ -1,0 +1,80 @@
+/* src/components/Pagination/Pagination.css */
+.pagination-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+
+.pagination-info {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-btn {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.page-btn:hover:not(:disabled, .active) {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+.page-btn.active {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+.page-btn[aria-label] svg {
+  font-size: 1rem;
+}
+.page-btn:disabled {
+  color: #b5c0d4;
+  cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+  padding: 0 4px;
+  color: var(--text-light);
+}
+
+@media (max-width: 640px) {
+  .pagination-container {
+    flex-direction: column;
+  }
+  .page-btn {
+    min-width: 40px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .page-btn {
+    min-width: 32px;
+    padding: 0 6px;
+  }
+  .pagination-buttons {
+    gap: 2px;
+  }
+}

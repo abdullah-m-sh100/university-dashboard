@@ -1,25 +1,18 @@
 // ===== DashboardHeader.jsx =====
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./style.css";
-import { FaBars } from "react-icons/fa6";
-import { IoMdNotificationsOutline } from "react-icons/io";
+import { LuBell, LuChevronDown, LuMenu } from "react-icons/lu";
 import { useLocation } from "react-router-dom";
+import { useLanguage } from "../../i18n/useLanguage";
+import { findMenuItem } from "../../navigation";
+import LanguageSwitcher from "../LanguageSwitcher";
 
-export default function DashboardHeader({ onToggleSidebar, collapsed }) {
+export default function DashboardHeader({ onToggleSidebar, collapsed, toggleRef }) {
   const [hasNotifications] = useState(true);
-
-  let { pathname } = useLocation();
-  let [headerTitle, setHeaderTitle] = useState("Dashboard");
-
-  useEffect(() => {
-    pathname == "/dashboard"
-      ? setHeaderTitle("Dashboard")
-      : pathname == "/dashboard/interviews"
-        ? setHeaderTitle("Interviews")
-      : pathname == "/dashboard/review"
-        ? setHeaderTitle("Resume Review")
-        : setHeaderTitle("Dashboard");
-  }, [pathname]);
+  const { pathname } = useLocation();
+  const { t } = useLanguage();
+  const menuItem = findMenuItem(pathname);
+  const headerTitle = menuItem ? t(`nav.${menuItem.id}`) : t("app.name");
 
   return (
     <header
@@ -27,46 +20,51 @@ export default function DashboardHeader({ onToggleSidebar, collapsed }) {
     >
       <div className="dashboard-header__left">
         <button
-          className="dashboard-header__left-toggle"
+          type="button"
+          ref={toggleRef}
+          className="dashboard-header__icon-btn"
           onClick={onToggleSidebar}
-          aria-label="Toggle sidebar"
+          aria-label={t("nav.toggle")}
         >
-          <FaBars />
+          <LuMenu />
         </button>
 
-        <h1 className="dashboard-header__left-title">{headerTitle}</h1>
+        <p className="dashboard-header__left-title">{headerTitle}</p>
       </div>
 
-      {/* ── Right: Notifications + Profile ── */}
+      {/* ── Right: Language + Notifications + Profile ── */}
       <div className="dashboard-header__right">
+        <LanguageSwitcher />
+
         {/* Notifications */}
         <button
-          className="dashboard-header__right-notifications"
-          aria-label="Notifications"
+          type="button"
+          className="dashboard-header__icon-btn"
+          aria-label={t("nav.notifications")}
         >
-          <IoMdNotificationsOutline />
+          <LuBell />
 
-          {hasNotifications && (
-            <span className="dashboard-header__right-notifications-badge" />
-          )}
+          {hasNotifications && <span className="dashboard-header__badge" />}
         </button>
 
         <div className="dashboard-header__right-divider" />
 
         {/* Profile */}
         <div className="dashboard-header__right-profile">
-          <div className="dashboard-header__right-profile-avatar">AH</div>
+          <div className="dashboard-header__right-profile-avatar">
+            {t("user.initials")}
+          </div>
 
           <div className="dashboard-header__right-profile-info">
             <span className="dashboard-header__right-profile-info-name">
-              Abdullah
+              {t("user.name")}
             </span>
             <span className="dashboard-header__right-profile-info-role">
-              System Administrato
+              {t("user.role")}
             </span>
           </div>
 
-          <span className="dashboard-header__right-profile-chevron">▾</span>
+          <LuChevronDown className="dashboard-header__right-profile-chevron" />
         </div>
       </div>
     </header>

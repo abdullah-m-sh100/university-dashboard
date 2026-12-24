@@ -1,0 +1,107 @@
+.schedule {
+  container-type: inline-size;
+}
+
+.schedule__intro {
+  margin-bottom: 24px;
+}
+.schedule__intro h1 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.schedule__intro p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.schedule__days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.schedule__day-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  background: #e8ecf6;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.schedule__day-name--today {
+  background: var(--brand);
+  color: #fff;
+}
+.schedule__day-name span {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.schedule__classes {
+  display: grid;
+  gap: 12px;
+}
+
+.schedule__class {
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  box-shadow: var(--card-shadow);
+}
+.schedule__time {
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.schedule__class h3 {
+  margin-top: 6px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.schedule__code {
+  margin: 2px 0 10px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+.schedule__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.schedule__meta svg {
+  flex-shrink: 0;
+  color: #7c8ca5;
+}
+
+/* Rows of equal height, so each time slot lines up across the week */
+@container (min-width: 901px) {
+  .schedule__classes {
+    grid-auto-rows: minmax(170px, auto);
+  }
+}
+
+/* Narrow screens: one day under the other */
+@container (max-width: 900px) {
+  .schedule__days {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .schedule__classes {
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  }
+}

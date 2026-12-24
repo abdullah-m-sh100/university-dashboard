@@ -1,108 +1,183 @@
 /* src/components/Table/Table.css */
 .table-container {
+  container-type: inline-size;
   overflow-x: auto;
-  margin-bottom: 1.5rem;
 }
 
 .custom-table {
   width: 100%;
-  border-collapse: collapse;
-  text-align: left;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
 }
 
 .custom-table th {
-  background-color: #f8fafc;
-  padding: 1rem 1.25rem;
-  color: #64748b;
-  font-size: 0.8rem;
+  padding: 12px 16px;
+  /* Browsers centre a header that only inherits "start" */
+  text-align: start;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid #edf2f7;
+  white-space: nowrap;
+}
+.custom-table th:first-child {
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+}
+.custom-table th:last-child {
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
 }
 
-.th-content {
-  display: flex;
+.sort-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
-
-.sort-icons {
-  color: #cbd5e1;
-  display: flex;
-  align-items: center;
+.sort-btn:hover,
+.sort-btn--active {
+  color: var(--text-primary);
+}
+.sort-btn svg {
+  color: #93a2b9;
+  font-size: 0.875rem;
+}
+.sort-btn--active svg {
+  color: var(--brand);
 }
 
 .custom-table td {
-  padding: 1rem 1.25rem;
-  color: #334155;
-  font-size: 0.9rem;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
   vertical-align: middle;
 }
-
-.student-profile-cell {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.custom-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.custom-table .cell {
+  transition: background-color 0.15s ease;
+}
+.custom-table tbody tr:hover .cell {
+  background: var(--bg-subtle);
 }
 
-.student-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  object-fit: cover;
+.cell--id,
+.cell--name {
+  white-space: nowrap;
 }
-
-.student-name {
-  font-weight: 500;
-  color: #1e293b;
+.custom-table .cell {
+  font-variant-numeric: tabular-nums;
 }
-
-.status-badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
+.cell-strong {
   font-weight: 600;
+  color: var(--text-primary);
 }
 
-.status-badge.active {
-  background-color: #e6f4ea;
-  color: #137333;
-}
-
-.status-badge.inactive {
-  background-color: #fce8e6;
-  color: #c5221f;
-}
-
-.actions-cell {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.action-btn {
-  background: none;
-  border: none;
-  padding: 0.4rem;
-  border-radius: 6px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.view-btn {
-  background-color: #eef2ff;
-}
-
-.menu-btn {
-  color: #94a3b8;
-}
-
-.no-data {
+.custom-table .no-data {
+  padding: 56px 16px;
+  color: var(--text-secondary);
   text-align: center;
-  color: #94a3b8;
-  padding: 2rem !important;
+}
+.no-data__icon {
+  display: block;
+  margin: 0 auto 12px;
+  color: #93a2b9;
+  font-size: 32px;
+}
+
+@container (max-width: 960px) {
+  .custom-table th,
+  .custom-table td {
+    padding-inline: 8px;
+  }
+}
+
+/* ---- Tablets and phones: every row becomes a card, so no column
+   hides behind a sideways scroll ---- */
+@container (max-width: 829px) {
+  .custom-table,
+  .custom-table tbody {
+    display: block;
+  }
+  .custom-table thead {
+    display: none;
+  }
+
+  .custom-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-light);
+  }
+  .custom-table tbody tr:last-child {
+    border-bottom: 1px solid var(--border-light);
+  }
+  .custom-table tbody tr:hover .cell {
+    background: none;
+  }
+
+  .custom-table .cell {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 0;
+    border: 0;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  .custom-table .cell::before {
+    content: attr(data-label);
+    flex: 0 0 88px;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+
+  /* Name and actions share the first line */
+  .custom-table .cell--name,
+  .custom-table .cell--actions {
+    grid-row: 1;
+    padding: 0 0 8px;
+  }
+  .custom-table .cell--actions {
+    justify-content: flex-end;
+  }
+  .custom-table tr:not(:has(.cell--actions)) .cell--name {
+    grid-column: 1 / -1;
+  }
+  .custom-table .cell--name {
+    font-size: 0.9375rem;
+    white-space: normal;
+  }
+  .custom-table .cell--name::before,
+  .custom-table .cell--actions::before {
+    display: none;
+  }
+
+  .custom-table .no-data {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 520px) {
+  .custom-table tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  .custom-table .cell:not(.cell--name, .cell--actions) {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    text-align: end;
+  }
+  .custom-table .cell::before {
+    flex: none;
+  }
 }

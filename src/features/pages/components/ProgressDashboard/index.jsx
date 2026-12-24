@@ -1,5 +1,4 @@
 // DashboardCards.jsx
-import React from 'react';
 import {
   AreaChart,
   Area,
@@ -11,98 +10,141 @@ import {
   LineChart,
   Line,
 } from 'recharts';
+import { activeUsersData, growth, totalUsersData } from '../../../../data/users';
+import { useLanguage } from '../../../../i18n/useLanguage';
 import './style.css';
 
-// Sample data matching the image pattern (0 to 0 with fluctuations)
-const activeUsersData = [
-  { name: 'Jan', value: 45 },
-  { name: 'Feb', value: 52 },
-  { name: 'Mar', value: 38 },
-  { name: 'Apr', value: 65 },
-  { name: 'May', value: 48 },
-  { name: 'Jun', value: 70 },
-  { name: 'Jul', value: 85 },
-  { name: 'Aug', value: 55 },
-  { name: 'Sep', value: 72 },
-  { name: 'Oct', value: 68 },
-  { name: 'Nov', value: 90 },
-  { name: 'Dec', value: 100 },
-];
+const first = (list) => list[0];
+const last = (list) => list[list.length - 1];
 
-const totalUsersData = [
-  { name: 'Week 1', count: 120 },
-  { name: 'Week 2', count: 135 },
-  { name: 'Week 3', count: 150 },
-  { name: 'Week 4', count: 180 },
-];
+const activeNow = last(activeUsersData).value;
+const activeGrowth = growth(activeUsersData[activeUsersData.length - 2].value, activeNow);
+const totalNow = last(totalUsersData).count;
+const totalGrowth = growth(first(totalUsersData).count, totalNow);
 
-const ActiveUsersCard = () => {
+// Shared look for both charts
+const chartMargin = { top: 10, right: 24, left: 0, bottom: 0 };
+const axisProps = {
+  axisLine: false,
+  tickLine: false,
+  tick: { fontSize: 12, fill: 'var(--text-light)' },
+};
+const xAxisProps = { ...axisProps, dataKey: 'name', tickMargin: 10, height: 34 };
+const yAxisProps = { ...axisProps, width: 46 };
+const signed = { signDisplay: 'always' };
+const cursor = { stroke: 'var(--border-strong)', strokeWidth: 1 };
+const activeDot = { r: 5, stroke: 'var(--bg-secondary)', strokeWidth: 2 };
+
+const ChartTooltip = ({ active, payload, label }) => {
+  const { dir, formatNumber } = useLanguage();
+  if (!active || !payload?.length) return null;
+  const { name, value, color } = payload[0];
+
   return (
-    <div className="card active-users-card">
-      <div className="card-header">
-        <h3>Active Users</h3>
-        <span className="period">This month</span>
-      </div>
-      <div className="card-value">
-        98.2K <span className="trend up">↑ 12.5%</span>
-      </div>
-      <div className="chart-container">
-        <ResponsiveContainer width="100%" height={200}>
-          <AreaChart data={activeUsersData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
-            <defs>
-              <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#8884d8" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#999' }} />
-            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#999' }} domain={[0, 120]} />
-            <Tooltip />
-            <Area type="monotone" dataKey="value" stroke="#8884d8" strokeWidth={2} fill="url(#colorActive)" />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-      <div className="card-footer">
-        <span>vs last month: +12.5%</span>
-        <span className="detail-link">View details →</span>
-      </div>
+    <div className="chart-tooltip" dir={dir}>
+      <p className="chart-tooltip__label">{label}</p>
+      <p className="chart-tooltip__row">
+        <span className="chart-tooltip__key" style={{ background: color }} />
+        <strong>{formatNumber(value)}</strong> {name}
+      </p>
     </div>
   );
 };
 
-const TotalUsersCard = () => {
+const ActiveUsersCard = () => {
+  const { t, formatMonth, formatNumber, formatPercent } = useLanguage();
+  const data = activeUsersData.map((item) => ({ ...item, name: formatMonth(item.month) }));
+
   return (
-    <div className="card total-users-card">
+    <section className="card">
       <div className="card-header">
-        <h3>Total Users</h3>
-        <span className="period">Last 4 weeks</span>
+        <h2>{t('charts.activeUsers')}</h2>
+        <span className="period">{t('charts.thisYear')}</span>
       </div>
       <div className="card-value">
-        254.8K <span className="trend up">↑ 8.2%</span>
+        {formatNumber(activeNow)}{' '}
+        <span className="trend up">↑ {formatPercent(activeGrowth)}</span>
       </div>
       <div className="chart-container">
-        <ResponsiveContainer width="100%" height={200}>
-          <LineChart data={totalUsersData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
-            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#999' }} />
-            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#999' }} domain={[100, 200]} />
-            <Tooltip />
-            <Line type="monotone" dataKey="count" stroke="#82ca9d" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 6 }} />
+        <ResponsiveContainer width="100%" height={230}>
+          <AreaChart data={data} margin={chartMargin}>
+            <defs>
+              <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--chart-violet)" stopOpacity={0.2} />
+                <stop offset="100%" stopColor="var(--chart-violet)" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid stroke="var(--border-light)" vertical={false} />
+            <XAxis {...xAxisProps} />
+            <YAxis {...yAxisProps} domain={[0, 2000]} ticks={[0, 500, 1000, 1500, 2000]} tickFormatter={(value) => formatNumber(value)} />
+            <Tooltip content={<ChartTooltip />} cursor={cursor} />
+            <Area
+              type="monotone"
+              dataKey="value"
+              name={t('charts.activeUsersUnit')}
+              stroke="var(--chart-violet)"
+              strokeWidth={2}
+              fill="url(#colorActive)"
+              activeDot={activeDot}
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="card-footer">
+        <span>{t('charts.vsLastMonth', { growth: formatPercent(activeGrowth, 1, signed) })}</span>
+        <span className="detail-link">{t('charts.details')}</span>
+      </div>
+    </section>
+  );
+};
+
+const TotalUsersCard = () => {
+  const { t, formatNumber, formatPercent } = useLanguage();
+  const data = totalUsersData.map((item) => ({
+    ...item,
+    name: t('charts.week', { number: item.week }),
+  }));
+
+  return (
+    <section className="card">
+      <div className="card-header">
+        <h2>{t('charts.totalUsers')}</h2>
+        <span className="period">{t('charts.last4Weeks')}</span>
+      </div>
+      <div className="card-value">
+        {formatNumber(totalNow)}{' '}
+        <span className="trend up">↑ {formatPercent(totalGrowth)}</span>
+      </div>
+      <div className="chart-container">
+        <ResponsiveContainer width="100%" height={230}>
+          <LineChart data={data} margin={chartMargin}>
+            <CartesianGrid stroke="var(--border-light)" vertical={false} />
+            <XAxis {...xAxisProps} />
+            <YAxis {...yAxisProps} domain={[2400, 2700]} ticks={[2400, 2500, 2600, 2700]} tickFormatter={(value) => formatNumber(value)} />
+            <Tooltip content={<ChartTooltip />} cursor={cursor} />
+            <Line
+              type="monotone"
+              dataKey="count"
+              name={t('charts.totalUsersUnit')}
+              stroke="var(--chart-teal)"
+              strokeWidth={2}
+              dot={{ r: 4, fill: 'var(--chart-teal)', stroke: 'var(--bg-secondary)', strokeWidth: 2 }}
+              activeDot={activeDot}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
       <div className="card-footer">
-        <span>vs last month: +8.2%</span>
-        <span className="detail-link">View details →</span>
+        <span>{t('charts.vs4Weeks', { growth: formatPercent(totalGrowth, 1, signed) })}</span>
+        <span className="detail-link">{t('charts.details')}</span>
       </div>
-    </div>
+    </section>
   );
 };
 
 const DashboardCards = () => {
   return (
-    <div className="dashboard-container">
+    <div className="charts-grid">
       <ActiveUsersCard />
       <TotalUsersCard />
     </div>
